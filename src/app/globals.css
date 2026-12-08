@@ -2,14 +2,93 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: var(--text-primary);
+  --neutral: #f8fafc;
+  --primary: #185656;
+  --success: #22c55e;
+  --secondary: #64748b;
+  --text-primary: #64748b;
+  --border-color: #e5e7eb;
+  --accent-cta: #58656d;
+  --info: #3b82f6;
+  --error: #ef4444;
+  --warning: #f59e0b;
+
+  --font-size-small: 14px;
+  --font-size-medium: 16px;
+  --font-size-large: 18px;
+  --font-weight-regular: 400;
+
+  --line-height-small: 100%;
+  --line-height-medium: 100%;
+  --line-height-large: 28px;
+  --letter-spacing-none: 0px;
+
+  --font-family-heading: var(--font-plus-jakarta-sans);
+  --heading-size-h4: 20px;
+  --heading-size-h3: 28px;
+  --heading-size-h2: 40px;
+  --heading-size-h1: 56px;
+
+  --heading-weight-h4: 500;
+  --heading-weight-h3: 600;
+  --heading-weight-h2: 600;
+  --heading-weight-h1: 700;
+
+  --heading-line-height-h4: 30px;
+  --heading-line-height-h3: 42px;
+  --heading-line-height-h2: 100%;
+  --heading-line-height-h1: 100%;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-neutral: var(--neutral);
+  --color-primary: var(--primary);
+  --color-success: var(--success);
+  --color-secondary: var(--secondary);
+  --color-text-primary: var(--text-primary);
+  --color-border: var(--border-color);
+  --color-accent-cta: var(--accent-cta);
+  --color-info: var(--info);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+
+  --font-sans: var(--font-inter);
+
+  --text-small: var(--font-size-small);
+  --text-small--font-weight: var(--font-weight-regular);
+  --text-small--line-height: var(--line-height-small);
+  --text-small--letter-spacing: var(--letter-spacing-none);
+
+  --text-medium: var(--font-size-medium);
+  --text-medium--font-weight: var(--font-weight-regular);
+  --text-medium--line-height: var(--line-height-medium);
+  --text-medium--letter-spacing: var(--letter-spacing-none);
+
+  --text-large: var(--font-size-large);
+  --text-large--font-weight: var(--font-weight-regular);
+  --text-large--line-height: var(--line-height-large);
+  --text-large--letter-spacing: var(--letter-spacing-none);
+
+  --font-heading: var(--font-family-heading);
+  --text-h4: var(--heading-size-h4);
+  --text-h4--font-weight: var(--heading-weight-h4);
+  --text-h4--line-height: var(--heading-line-height-h4);
+  --text-h4--letter-spacing: var(--letter-spacing-none);
+  --text-h3: var(--heading-size-h3);
+  --text-h3--font-weight: var(--heading-weight-h3);
+  --text-h3--line-height: var(--heading-line-height-h3);
+  --text-h3--letter-spacing: var(--letter-spacing-none);
+  --text-h2: var(--heading-size-h2);
+  --text-h2--font-weight: var(--heading-weight-h2);
+  --text-h2--line-height: var(--heading-line-height-h2);
+  --text-h2--letter-spacing: var(--letter-spacing-none);
+  --text-h1: var(--heading-size-h1);
+  --text-h1--font-weight: var(--heading-weight-h1);
+  --text-h1--line-height: var(--heading-line-height-h1);
+  --text-h1--letter-spacing: var(--letter-spacing-none);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +101,37 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-family-heading);
+  letter-spacing: var(--letter-spacing-none);
+}
+
+h1 {
+  font-size: var(--heading-size-h1);
+  font-weight: var(--heading-weight-h1);
+  line-height: var(--heading-line-height-h1);
+}
+
+h2 {
+  font-size: var(--heading-size-h2);
+  font-weight: var(--heading-weight-h2);
+  line-height: var(--heading-line-height-h2);
+}
+
+h3 {
+  font-size: var(--heading-size-h3);
+  font-weight: var(--heading-weight-h3);
+  line-height: var(--heading-line-height-h3);
+}
+
+h4 {
+  font-size: var(--heading-size-h4);
+  font-weight: var(--heading-weight-h4);
+  line-height: var(--heading-line-height-h4);
 }
