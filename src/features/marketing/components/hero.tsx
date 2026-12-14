@@ -1,0 +1,37 @@
+"use client";
+import type { ReactNode } from "react";
+
+import { usePathname } from "next/navigation";
+import Container from "@/shared/components/container";
+import Image from "next/image";
+import Header from "./header";
+
+export default function Hero({ children }: { children: ReactNode }) {
+	const isMarketingPage = usePathname() === "/marketing";
+
+	return (
+		<section className='pt-6 pb-9 px-1.25 text-white'>
+			<Container
+				className='relative 
+				bg-[#0052CC]
+			sm:bg-primary
+			 isolate overflow-hidden rounded-xl py-6'>
+				{isMarketingPage && (
+					<Image
+						fill
+						alt='Banner background image'
+						src='/images/banner-img.jpg'
+						className='object-cover absolute opacity-20 '
+					/>
+				)}
+
+				<div className='relative z-10 flex flex-col gap-22.5'>
+					<Header />
+					<section aria-labelledby='hero-heading' className=' '>
+						{children}
+					</section>
+				</div>
+			</Container>
+		</section>
+	);
+}
