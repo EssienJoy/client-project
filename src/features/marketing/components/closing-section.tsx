@@ -47,7 +47,7 @@ const blogArticles = [
 
 export default function ClosingSection() {
 	return (
-		<section className='  bg-white '>
+		<section className='  bg-white py-8'>
 			<Container className=''>
 				<section className='mb-12'>
 					<div className='flex flex-col sm:flex-row gap-6 justify-between'>
@@ -71,7 +71,7 @@ export default function ClosingSection() {
 						 sm:items-center justify-between'>
 							<p
 								className='
-							font-bold text-[1.75rem] leading-[100%]'>
+							font-bold text-[1.75rem] leading-none text-[#0F2A44]'>
 								Stay Updated with Campaign News
 							</p>
 							<StyledLink size='lg' href='/blog'>

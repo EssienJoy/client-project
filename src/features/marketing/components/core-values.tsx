@@ -31,13 +31,14 @@ export default function CoreValues() {
 	return (
 		<section
 			aria-labelledby='core-values-heading'
-			className='py-16 
+			className='py-8 
 		rounded-t-[80px]'>
 			<Container className='grid gap-y-5 gap-x-20 md:grid-cols-2 md:grid-rows-6'>
 				<div className='row-span-1 flex flex-col gap-6'>
-					<h3
+					<p
 						id='core-values-heading'
-						className='flex
+						className='flex font-semibold
+					text-[1.3125rem] leading-10.5
 				 items-center gap-4'>
 						<div
 							aria-hidden='true'
@@ -48,7 +49,7 @@ export default function CoreValues() {
 							05
 						</div>
 						<span>Core Values</span>
-					</h3>
+					</p>
 
 					<p className='leading-7 text-medium '>
 						Every feature was created to solve a real challenge in our daily

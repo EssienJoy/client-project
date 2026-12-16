@@ -13,7 +13,7 @@ const links = [
 		text: "Home",
 	},
 	{
-		url: "/event",
+		url: "/events",
 		text: "Events",
 	},
 	{
@@ -41,13 +41,13 @@ const NavOptions = ({ onNavigate }: NavOptionsProps) => {
 			<nav
 				aria-label='Primary navigation'
 				className='flex
-			flex-col sm:flex-row items-start sm:items-center 
+			flex-col sm:flex-row sm:mx-auto  items-start sm:items-center 
 			gap-8 '>
 				{links.map((link) => (
 					<StyledLink
 						variant='ghost'
 						className={`text-xl leading-7.5 ${
-							pathname === link.url ? "text-[#0052CC]" : "text-text-primary"
+							pathname === link.url ? "text-[#0052CC]" : "text-neutral"
 						}`}
 						key={link.url}
 						aria-current={pathname === link.url ? "page" : undefined}
@@ -58,18 +58,10 @@ const NavOptions = ({ onNavigate }: NavOptionsProps) => {
 				))}
 			</nav>
 			<div className='mt-13 sm:mt-0 grid-cols-2 gap-4 grid'>
-				<StyledLink
-					variant='outline'
-					className=' text-text-secondary '
-					onClick={onNavigate}
-					href='/login'>
+				<StyledLink variant='outline' onClick={onNavigate} href='/login'>
 					Login
 				</StyledLink>
-				<StyledLink
-					className='text-text-secondary'
-					variant='outline'
-					onClick={onNavigate}
-					href='/register'>
+				<StyledLink variant='outline' onClick={onNavigate} href='/register'>
 					Register
 				</StyledLink>
 			</div>

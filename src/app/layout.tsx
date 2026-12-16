@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 		<html
 			lang='en'
 			className={`${inter.variable} ${plusJakartaSans.variable} ${outfit.variable} h-full antialiased`}>
-			<body className=''>{children}</body>
+			<body className='min-h-full flex flex-col '>{children}</body>
 		</html>
 	);
 }

@@ -27,12 +27,13 @@ export default function About() {
 	return (
 		<section
 			aria-labelledby='about-heading text-black'
-			className='py-10
+			className='py-8
 		bg-neutral'>
 			<Container className='space-y-4'>
-				<h3
+				<p
 					id='about-heading'
-					className='flex
+					className='flex font-semibold
+					text-[1.3125rem] leading-10.5
 				 items-center gap-4'>
 					<div
 						aria-hidden='true'
@@ -43,7 +44,7 @@ export default function About() {
 						01
 					</div>
 					<span>About the organisation</span>
-				</h3>
+				</p>
 				<div className='space-y-7'>
 					<article className='grid gap-6 md:grid-cols-2'>
 						<div className='relative aspect-[4/3] overflow-hidden rounded-2xl'>

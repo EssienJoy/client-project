@@ -23,14 +23,15 @@ export function GallerySection({
 	return (
 		<section
 			aria-labelledby={headingId}
-			className='my-8 pt-8 pb-15 rounded-t-[60px] text-neutral
+			className=' pt-8 pb-15 rounded-t-[30px] text-neutral
 			 bg-[#0F2A44]'>
 			<Container className='grid gap-y-6 gap-x-20 md:grid-cols-2 md:grid-rows-7'>
 				<div className='space-y-8 row-span-1'>
 					<div className='space-y-5'>
-						<h3
-							id='about-heading'
-							className='flex
+						<p
+							id={headingId}
+							className='flex font-semibold
+					text-2xl leading-10.5
 				 items-center gap-4'>
 							<div
 								aria-hidden='true'
@@ -41,7 +42,7 @@ export function GallerySection({
 								{number}
 							</div>
 							<span>{title}</span>
-						</h3>
+						</p>
 
 						<p
 							className='text-medium 
@@ -54,7 +55,7 @@ export function GallerySection({
 					<article key={src} className='space-y-3 row-span-2'>
 						<div
 							className={`relative
-						 overflow-hidden rounded-xl ${index % 2 !== 0 ? "h-[588px]" : "h-[413px]"}  w-full  `}>
+						 overflow-hidden rounded-xl ${index % 2 !== 0 ? "aspect-square" : "aspect-[3/4]"}  w-full  `}>
 							<Image fill src={src} alt='' className='object-cover ' />
 						</div>
 						<div className='space-y-6'>

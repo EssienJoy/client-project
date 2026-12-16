@@ -13,8 +13,8 @@ export default function Hero({ children }: { children: ReactNode }) {
 		<section className='pt-6 pb-9 px-1.25 text-white'>
 			<Container
 				className='relative 
-				bg-[#0052CC]
-			sm:bg-primary
+				
+			bg-primary backdrop-blur-[26.5px]
 			 isolate overflow-hidden rounded-xl py-6'>
 				{isMarketingPage && (
 					<Image

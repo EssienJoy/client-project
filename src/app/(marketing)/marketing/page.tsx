@@ -1,13 +1,10 @@
 import {
 	About,
-	AimsAndObjectives,
 	ClosingSection,
 	CoreValues,
 	Hero,
 	MissionVision,
 	OrganizationImageGrid,
-	OrganizationOverview,
-	TargetPopulations,
 } from "@/features/marketing/components";
 import { GallerySection } from "@/features/marketing/components/organization-gallery";
 import { aimsAndObjectivesImages } from "@/features/marketing/lib/constants";
@@ -23,18 +20,22 @@ export default function MarketingPage() {
 		<>
 			<Hero>
 				<div
-					className='flex flex-col justify-center items-center 
+					className='flex flex-col
+					 justify-center items-center 
 				gap-8'>
-					<h1 id='hero-heading' className=''>
+					<p
+						id='hero-heading'
+						className='text-[2.5rem]
+					text-center leading-none text-neutral font-extrabold'>
 						A Platform Born From Purpose, For Our People
-					</h1>
-					<h3
+					</p>
+					<p
 						className='
-					leading-7 text-large '>
+					leading-7 text-medium font-inter text-center text-neutral '>
 						We exist to serve, connect, and empower our members. Our all-in-one
 						platform brings our community together, strengthens our mission, and
 						ensures no one is left behind.
-					</h3>
+					</p>
 					<InputGroup className=''>
 						<InputGroupInput placeholder='Search for members' />
 						<InputGroupAddon align='inline-end'>

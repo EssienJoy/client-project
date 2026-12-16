@@ -50,13 +50,16 @@ export default function MissionVision() {
 				<section
 					key={id}
 					aria-labelledby={id}
-					className='my-10
-				bg-neutral'>
+					className='py-8
+				bg-neutral text-black'>
 					<Container
 						className='flex 
 					flex-col gap-8'>
 						<div className='space-y-8'>
-							<h3 className='flex items-center gap-8'>
+							<p
+								className='flex font-semibold
+					text-[1.3125rem] leading-10.5
+				 items-center gap-4'>
 								<span
 									aria-hidden='true'
 									className='flex w-[39px] h-[42px]
@@ -66,16 +69,22 @@ export default function MissionVision() {
 									{number}
 								</span>
 								<span id={id}>{title}</span>
-							</h3>
+							</p>
 
-							<h3 className='sm:hidden text-3xl md:text-h2'>{statement.sm}</h3>
-							<h3 className='hidden sm:visible text-3xl md:text-h2'>
+							<p
+								className='sm:hidden text-2xl
+							leading-none font-bold'>
+								{statement.sm}
+							</p>
+							<h3
+								className='hidden sm:visible text-2xl
+							leading-none font-bold'>
 								{statement.lg}
 							</h3>
 						</div>
 						<div
 							className='grid
-						h-[364px] w-full grid-cols-3 grid-rows-6 sm:grid-cols-2 gap-4'>
+						aspect-square w-full grid-cols-3 grid-rows-6 sm:grid-cols-2 gap-4'>
 							{images.map(({ src, alt }, i) => (
 								<div
 									key={src}

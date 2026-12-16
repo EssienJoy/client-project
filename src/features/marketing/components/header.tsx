@@ -1,14 +1,15 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
 import Container from "@/shared/components/container";
 import Logo from "@/shared/components/logo";
 import NavOptions from "./nav-options";
 import { Button } from "@/shared/components";
+import { useState } from "react";
 import NavMenu from "./nav-menu";
 
 export default function Header() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
+	const onMenuToggle = () => setIsMenuOpen((open) => !open);
 
 	return (
 		<header className=''>
@@ -19,7 +20,6 @@ export default function Header() {
 					className='font-heading text-h4'>
 					<Logo />
 				</Link>
-
 				<NavMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
 				<div className='sm:hidden'>
@@ -31,7 +31,7 @@ export default function Header() {
 						}
 						aria-expanded={isMenuOpen}
 						aria-controls='mobile-navigation-menu'
-						onClick={() => setIsMenuOpen((isOpen) => !isOpen)}>
+						onClick={onMenuToggle}>
 						<svg
 							className='size-6'
 							width='24'
@@ -46,7 +46,7 @@ export default function Header() {
 						</svg>
 					</Button>
 				</div>
-				<div className='hidden sm:block'>
+				<div className='hidden sm:flex justify-between grow'>
 					<NavOptions />
 				</div>
 			</Container>

@@ -59,6 +59,15 @@
 
 }
 
+@media (width < 40rem) {
+  :root {
+    --heading-size-h1: 2rem;
+    --heading-line-height-h1: 2.625rem;
+    --heading-size-h3: 1.125rem;
+    --heading-line-height-h3: 1.75rem;
+  }
+}
+
 @theme inline {
   --color-background-main: var(--background-main);
   --color-black: var(--black);

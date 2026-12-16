@@ -1,3 +1,5 @@
+"use client";
+
 import Logo from "@/shared/components/logo";
 import NavOptions from "./nav-options";
 import { Button, Container } from "@/shared/components";
@@ -13,9 +15,12 @@ const NavMenu = ({ isOpen, onClose }: NavMenuProps) => {
 			id='mobile-navigation-menu'
 			aria-hidden={!isOpen}
 			inert={!isOpen}
-			className={`fixed top-0 left-0 z-20 h-dvh w-dvw bg-background-main py-6 transition-transform duration-300 ease-in-out motion-reduce:transition-none sm:hidden ${
-				isOpen ? "translate-x-0" : "pointer-events-none translate-x-full"
-			}`}>
+			className={`fixed bg-neutral top-0 left-0 z-50 h-dvh w-full
+				 overflow-y-auto overscroll-contain 
+				  py-6 transition-transform duration-300 ease-in-out
+				   motion-reduce:transition-none sm:hidden ${
+							isOpen ? "translate-x-0" : "pointer-events-none translate-x-full"
+						}`}>
 			<Container className='flex flex-col gap-6 '>
 				<div className='flex items-center justify-between'>
 					<Logo className='text-primary' />

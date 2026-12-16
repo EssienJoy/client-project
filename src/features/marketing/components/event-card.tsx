@@ -1,34 +1,58 @@
 import StyledLink from "@/shared/components/ui/styled-link";
+import type { EventData } from "../data/events";
 import Image from "next/image";
-import React from "react";
 
-const EventCard = () => {
+type EventCardProps = {
+	event: EventData;
+};
+
+const EventCard = ({ event }: EventCardProps) => {
+	const eventDate = new Date(`${event.date}T00:00:00`);
+
 	return (
 		<article
 			className='bg-white  font-inter 
-		shadow-xl p-6 grid grid-cols-2 rounded-xl  gap-6'>
-			<div className='flex gap-5 text-black '>
-				<time>
-					<p className='text-2xl'>Thur</p>
-					<h1 className='text-primary'>04</h1>
-					<p className='text-2xl'>Sep</p>
-					<p className='text-2xl'> 2026</p>
+		shadow-[0px_12px_32px_-4px_#2A343914] p-8 grid sm:grid-cols-2 rounded-xl  gap-6'>
+			<div className='flex justify-between gap-5 text-black '>
+				<time
+					dateTime={event.date}
+					className='flex flex-col gap-1 text-2xl leading-none
+				font-medium'>
+					<p className='text-2xl'>
+						{new Intl.DateTimeFormat("en", { weekday: "short" }).format(
+							eventDate,
+						)}
+					</p>
+					<h1 className='text-primary'>
+						{new Intl.DateTimeFormat("en", { day: "2-digit" }).format(
+							eventDate,
+						)}
+					</h1>
+					<p className='text-2xl'>
+						{new Intl.DateTimeFormat("en", { month: "short" }).format(
+							eventDate,
+						)}
+					</p>
+					<p className='text-2xl'> {eventDate.getFullYear()}</p>
 				</time>
-				<div className='relative  grow'>
+				<div className='relative aspect-square '>
 					<Image
-						alt='Event '
-						src='/images/event2.jpg'
+						alt={event.title}
+						src={event.image}
 						fill
-						className='object-cover absolute rounded-2xl'
+						className='object-cover absolute rounded-xl'
 					/>
 				</div>
 			</div>
-			<div className='space-y-2 '>
-				<p className='font-semibold font-inter text-black text-[28px]'>
-					Annual Tech Sympnosium 2024
+			<div className='flex flex-col gap-4 '>
+				<p
+					className='font-semibold font-inter text-black
+				text-medium leading-none text-[1.75rem]'>
+					{event.title}
 				</p>
 				<p
-					className='text-text-secondary flex items-center
+					className='text-text-secondary 
+					text-xs leading-none font-inter flex items-center
                 gap-2'>
 					<svg
 						width='24'
@@ -45,10 +69,17 @@ const EventCard = () => {
 							fill='#64748B'
 						/>
 					</svg>
-					Las vegas convention center, las vagas, USA
+					{event.location}
 				</p>
 				<p
-					className='text-text-secondary flex items-center
+					className='
+				text-small sm:text-medium font-inter leading-6 text-black'>
+					{event.description}
+				</p>
+				<p
+					className='text-text-secondary
+					text-small font-inter leading-none
+					 flex items-center
                 gap-2'>
 					<svg
 						width='15'
@@ -61,17 +92,16 @@ const EventCard = () => {
 							fill='#64748B'
 						/>
 					</svg>
-					450+ attending
+					{event.attendeeCount.toLocaleString()} attending
 				</p>
-				<p className='text-medium font- leading-6 text-black'>
-					Join industry leaders for a two-day deep dive into the future of AI,
-					decentralized networks, and the evolution of digital ecosystems.
-				</p>
-				<div className='flex gap-5 w-1/2'>
+				<div className='grid grid-cols-2 gap-4'>
 					<StyledLink className='grow' href='#'>
 						Rsvp
 					</StyledLink>
-					<StyledLink className='grow' variant='outline' href='#'>
+					<StyledLink
+						className='grow'
+						variant='outline'
+						href={`/events/${event.id}`}>
 						View details
 					</StyledLink>
 				</div>
