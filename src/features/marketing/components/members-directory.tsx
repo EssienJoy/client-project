@@ -4,16 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 
 import { Button, StyledLink } from "@/shared/components";
-
-type MemberDepartment = "National Executive" | "Board of Trustees";
-
-type Member = {
-	id: number;
-	name: string;
-	role: string;
-	department: MemberDepartment;
-	pastOfficer: boolean;
-};
+import { members, type Member } from "../data/members";
 
 const memberViews = [
 	"Past Members",
@@ -21,58 +12,6 @@ const memberViews = [
 	"Board of Trustees",
 ] as const;
 type MemberView = (typeof memberViews)[number];
-
-const members: Member[] = [
-	{
-		id: 1,
-		name: "Chap. Gen. Julianah Enebeli Ebube",
-		role: "Commandant General, CODEBASE",
-		department: "National Executive",
-		pastOfficer: false,
-	},
-	{
-		id: 2,
-		name: "Memary John",
-		role: "Youth Programs",
-		department: "National Executive",
-		pastOfficer: false,
-	},
-	{
-		id: 3,
-		name: "Memo Member",
-		role: "Education & Training",
-		department: "National Executive",
-		pastOfficer: false,
-	},
-	{
-		id: 4,
-		name: "Memo Gracious",
-		role: "Events & Fellowship",
-		department: "National Executive",
-		pastOfficer: false,
-	},
-	{
-		id: 5,
-		name: "Huwan Xienpi",
-		role: "Community Care",
-		department: "National Executive",
-		pastOfficer: false,
-	},
-	{
-		id: 6,
-		name: "John Grace",
-		role: "Member Support",
-		department: "National Executive",
-		pastOfficer: false,
-	},
-	{
-		id: 7,
-		name: "Member",
-		role: "Trustee",
-		department: "Board of Trustees",
-		pastOfficer: false,
-	},
-];
 
 function MemberCards({ members }: { members: Member[] }) {
 	if (members.length === 0) {
@@ -119,7 +58,10 @@ function MemberCards({ members }: { members: Member[] }) {
 					</div>
 
 					<div>
-						<StyledLink href='#' size='sm' className='w-full'>
+						<StyledLink
+							href={`/members/${member.id}`}
+							size='lg'
+							className='w-full'>
 							View profile
 						</StyledLink>
 					</div>
