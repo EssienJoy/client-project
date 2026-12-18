@@ -14,7 +14,7 @@ export default function Hero({ children }: { children: ReactNode }) {
 			<Container
 				className='relative 
 				
-			bg-primary backdrop-blur-[26.5px]
+			bg-primary backdrop-blur-[26.5px] 
 			 isolate overflow-hidden rounded-xl py-6'>
 				{isMarketingPage && (
 					<Image
@@ -25,9 +25,14 @@ export default function Hero({ children }: { children: ReactNode }) {
 					/>
 				)}
 
-				<div className='relative z-10 flex flex-col gap-22.5'>
+				<div
+					className='relative z-10 flex flex-col gap-22.5
+				pb-10'>
 					<Header />
-					<section aria-labelledby='hero-heading' className=' '>
+					<section
+						aria-labelledby='hero-heading'
+						className='max-w-2xl
+					mx-auto '>
 						{children}
 					</section>
 				</div>

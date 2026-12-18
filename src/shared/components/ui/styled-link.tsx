@@ -11,11 +11,13 @@ export default function StyledLink({
 	className,
 	variant = "default",
 	size = "default",
+	text = "default",
+	edges = "default",
 	...props
 }: StyledLinkProps) {
 	return (
 		<Link
-			className={cn(buttonVariants({ variant, size }), className)}
+			className={cn(buttonVariants({ variant, size, text, edges }), className)}
 			{...props}
 		/>
 	);

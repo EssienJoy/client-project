@@ -7,21 +7,21 @@ export default function EventsLayout({ children }: { children: ReactNode }) {
 	return (
 		<>
 			{children}
-			<section className='my-6'>
+			<section className='my-10'>
 				<Container
-					className='flex  flex-col-reverse sm:flex-row
+					className='flex  flex-col-reverse md:flex-row
 					  gap-12'>
-					<div className='flex sm:w-1/2 flex-col gap-12'>
+					<div className='flex md:w-1/2 flex-col gap-12'>
 						<h1>Be Accounted For</h1>
 						<h3>
 							Attendance is not just recorded — it reflects commitment,
 							discipline, and participation in the mission.
 						</h3>
-						<StyledLink href='/' size='lg'>
+						<StyledLink href='/' size='lg' text='lg'>
 							Confirm participation
 						</StyledLink>
 					</div>
-					<div className='relative sm:w-1/2 aspect-square'>
+					<div className='relative md:w-1/2 md:aspect-4/3 aspect-square'>
 						<Image
 							alt='Confirm Application'
 							src='/images/event2.jpg'

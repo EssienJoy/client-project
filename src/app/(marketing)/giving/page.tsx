@@ -8,42 +8,21 @@ import {
 } from "lucide-react";
 
 import { Hero } from "@/features/marketing/components";
+import DonationForm from "@/features/marketing/components/donation-form";
 import Container from "@/shared/components/container";
-import StyledLink from "@/shared/components/ui/styled-link";
 
-const impactAreas = [
+const distributions = [
 	{
-		icon: HandHeart,
-		title: "Community care",
-		text: "Help extend practical support and encouragement to people in our community.",
+		number: "24%",
+		text: "Campaign Events Hosted",
 	},
 	{
-		icon: BookOpenCheck,
-		title: "Learning and growth",
-		text: "Support opportunities for education, training, and personal development.",
+		number: "30%",
+		text: "Digital Outreach",
 	},
 	{
-		icon: UsersRound,
-		title: "Stronger connections",
-		text: "Help bring members together to serve, participate, and grow.",
-	},
-];
-
-const givingOptions = [
-	{
-		number: "01",
-		title: "Support a program",
-		text: "Contribute toward community care, education, or member development.",
-	},
-	{
-		number: "02",
-		title: "Give in kind",
-		text: "Share useful goods, professional skills, or services with the community.",
-	},
-	{
-		number: "03",
-		title: "Give your time",
-		text: "Volunteer your time and experience to help bring the mission to life.",
+		number: "25%",
+		text: "Operations",
 	},
 ];
 
@@ -51,144 +30,60 @@ export default function GivingPage() {
 	return (
 		<>
 			<Hero>
-				<div className='flex max-w-3xl flex-col items-center gap-7 text-center'>
-					<p className='flex items-center gap-3 rounded-xl border border-border px-6 py-2 text-neutral'>
-						<span
-							aria-hidden='true'
-							className='size-3 rounded-full bg-neutral'
-						/>
-						Giving
-					</p>
-					<h1 id='hero-heading'>Give to strengthen our community</h1>
-					<p className='max-w-2xl text-large leading-7 text-white/85'>
-						Your generosity helps us serve, connect, and empower our members
-						while creating a stronger future for our community.
-					</p>
-					<StyledLink
-						href='#ways-to-give'
-						size='lg'
-						className='mt-2 rounded-xl bg-[#F2F4F6] text-[#0058BE] hover:bg-[#E8EBEE]'>
-						Explore ways to give
-						<ArrowDown aria-hidden='true' size={18} />
-					</StyledLink>
-				</div>
+				<Container
+					className='flex flex-col items-center 
+				justify-center py-20'>
+					<h1
+						id='hero-heading'
+						className='max-w-180 mx-auto 
+					text-neutral text-center'>
+						Submit Your Contribution
+					</h1>
+				</Container>
 			</Hero>
 
-			<main className='bg-white'>
-				<section className='py-12 md:py-20'>
-					<Container className='grid items-center gap-10 md:grid-cols-2'>
-						<div className='space-y-5'>
-							<p className='text-small font-semibold uppercase tracking-wide text-primary'>
-								Why giving matters
-							</p>
-							<h2 className='text-text-primary'>
-								Every act of generosity moves our mission forward
-							</h2>
-							<p className='max-w-xl text-medium leading-7 text-text-secondary'>
-								When you give, you help create opportunities for care,
-								learning, and connection. Your support helps our community
-								respond to needs and build lasting relationships.
-							</p>
-							<StyledLink
-								href='#ways-to-give'
-								variant='link'
-								className='w-fit px-0 text-[#0058BE]'>
-								See how to contribute
-								<ArrowDown aria-hidden='true' size={18} />
-							</StyledLink>
-						</div>
-						<div className='relative min-h-72 overflow-hidden rounded-2xl md:min-h-[420px]'>
-							<Image
-								fill
-								src='/images/about2.jpg'
-								alt='Community members gathered together'
-								sizes='(min-width: 768px) 50vw, 100vw'
-								className='object-cover'
-							/>
-						</div>
-					</Container>
-				</section>
-
-				<section className='bg-[#F7F9FA] py-12 md:py-16'>
-					<Container>
-						<div className='mb-8 max-w-2xl space-y-3'>
-							<p className='text-small font-semibold uppercase tracking-wide text-primary'>
-								Your impact
-							</p>
-							<h2 className='text-text-primary'>
-								Help make meaningful work possible
-							</h2>
-						</div>
-						<div className='grid gap-5 md:grid-cols-3'>
-							{impactAreas.map(({ icon: Icon, title, text }) => (
-								<article
-									key={title}
-									className='rounded-2xl border border-border bg-white p-6'>
-									<div className='mb-5 flex size-12 items-center justify-center rounded-full bg-[#EAF2F8] text-[#0058BE]'>
-										<Icon aria-hidden='true' size={22} />
-									</div>
-									<h3 className='text-h4 text-text-primary'>{title}</h3>
-									<p className='mt-3 text-medium leading-6 text-text-secondary'>
-										{text}
-									</p>
-								</article>
-							))}
-						</div>
-					</Container>
-				</section>
-
-				<section
-					id='ways-to-give'
-					aria-labelledby='ways-to-give-heading'
-					className='py-12 md:py-20'>
-					<Container>
-						<div className='mb-8 max-w-2xl space-y-3'>
-							<p className='text-small font-semibold uppercase tracking-wide text-primary'>
-								Be part of the change
-							</p>
-							<h2 id='ways-to-give-heading' className='text-text-primary'>
-								Ways to give
-							</h2>
-							<p className='text-medium leading-6 text-text-secondary'>
-								Choose the kind of support that works for you.
-							</p>
-						</div>
-						<div className='grid gap-5 md:grid-cols-3'>
-							{givingOptions.map(({ number, title, text }) => (
-								<article
-									key={number}
-									className='rounded-2xl border border-border p-6'>
-									<p className='mb-6 flex size-11 items-center justify-center rounded-full bg-primary text-small font-semibold text-white'>
-										{number}
-									</p>
-									<h3 className='text-h4 text-text-primary'>{title}</h3>
-									<p className='mt-3 text-medium leading-6 text-text-secondary'>
-										{text}
-									</p>
-								</article>
-							))}
-						</div>
-					</Container>
-				</section>
-
-				<section className='pb-12 md:pb-20'>
-					<Container>
-						<div className='flex flex-col items-start justify-between gap-6 rounded-2xl bg-primary p-8 text-white md:flex-row md:items-center md:p-12'>
-							<div className='max-w-2xl space-y-3'>
-								<h2>Thank you for standing with our community</h2>
-								<p className='text-medium leading-6 text-white/85'>
-									Every contribution of time, resources, or support helps us
-									continue our shared work.
-								</p>
+			<main className=''>
+				<section className='pt-4 sm:pt-8 mb-30'>
+					<Container className='flex flex-col gap-4.5 relative'>
+						<DonationForm />
+						<div
+							className='rounded-xl
+						col-start-2 gap-10 flex flex-col '>
+							<div>
+								<h2 className='text-black'>Where your money </h2>
+								<h4 className='mt-2 text-text-secondary'>
+									We believe in full transparency. Here is how we allocate funds
+								</h4>
 							</div>
-							<StyledLink
-								href='/marketing'
-								variant='outline'
-								size='lg'
-								className='shrink-0 rounded-xl border-white text-white hover:bg-white/10'>
-								Our mission
-								<HeartHandshake aria-hidden='true' size={18} />
-							</StyledLink>
+							<div className='p-2 grid grid-cols-2 gap-4.5'>
+								{distributions.map((distribution, i) => (
+									<div
+										key={i + 1}
+										className='flex flex-col justify-center 
+									bg-neutral border-border border p-2 items-center
+								border-solid rounded-xl'>
+										<svg
+											width='24'
+											height='24'
+											viewBox='0 0 24 24'
+											fill='none'
+											xmlns='http://www.w3.org/2000/svg'>
+											<path
+												d='M15.8438 20.2035C15.4688 20.2035 15.1875 19.899 15.1875 19.524V16.1955C15.1875 15.8205 15.4688 15.5392 15.8438 15.5392H19.1722C19.5472 15.5392 19.8517 15.8205 19.8517 16.1955V19.524C19.8517 19.899 19.5472 20.2035 19.1722 20.2035H15.8438ZM19.1722 16.1955H15.8438V19.524H19.1722V16.1955ZM22.5 2.25C23.3205 2.25 24 2.9295 24 3.75V22.5C24 23.3205 23.3205 24 22.5 24H1.5C0.6795 24 0 23.3205 0 22.5V3.75C0 2.9295 0.6795 2.25 1.5 2.25H7.5V0.75C7.5 0.32775 7.8285 0 8.25 0C8.6715 0 9 0.3285 9 0.75V2.25H15V0.75C15 0.32775 15.3285 0 15.75 0C16.1715 0 16.5 0.3285 16.5 0.75V2.25H22.5ZM1.5 22.5H22.5V3.75H16.5V4.5C16.5 4.92225 16.1715 5.25 15.75 5.25C15.3285 5.25 15 4.9215 15 4.5V3.75H9V4.5C9 4.92225 8.6715 5.25 8.25 5.25C7.8285 5.25 7.5 4.9215 7.5 4.5V3.75H1.5V22.5Z'
+												fill='#185656'
+											/>
+										</svg>
+										<p
+											className='text-medium sm:text-2xl leading-10.5 font-semibold
+									text-text-primary'>
+											{distribution.number}
+										</p>
+										<p className='text-xs sm:text-medium font-inter leading-none'>
+											{distribution.text}
+										</p>
+									</div>
+								))}
+							</div>
 						</div>
 					</Container>
 				</section>

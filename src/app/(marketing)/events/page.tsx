@@ -1,4 +1,4 @@
-import { EventView, Hero } from "@/features/marketing/components";
+import { EventView, Hero, Search } from "@/features/marketing/components";
 
 const page = () => {
 	return (
@@ -21,6 +21,7 @@ const page = () => {
 					hidden sm:block'>
 						Gatherings That Strengthen Our Mission
 					</h1>
+					<Search />
 				</div>
 			</Hero>
 			<main>

@@ -18,6 +18,15 @@
   --border-color: #E5E7EB;
   --background: #FFFFFF;
   --background-main: #F9FAFB;
+  --card: #FFFFFF;
+  --card-foreground: #111827;
+  --foreground: #111827;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --secondary: #F2F4F6;
+  --secondary-foreground: #111827;
+  --input: #E5E7EB;
+  --ring: #185656;
   --accent-cta: #58656d;
   --info: #3b82f6;
   --error: #ef4444;
@@ -25,46 +34,63 @@
 
 
   --font-size-small: 0.875rem;
-  /* 14px */
+  /* 0.875rem */
   --font-size-medium: 1rem;
-  /* 16px */
+  /* 1rem */
   --font-size-large: 1.125rem;
-  /* 18px */
+  /* 1.125rem */
 
   --font-weight-regular: 400;
 
   --line-height-small: 100%;
   --line-height-medium: 100%;
-  --line-height-large: 28px;
-  --letter-spacing-none: 0px;
+  --line-height-large: 1.75rem;
+  --letter-spacing-none: 0;
 
   --heading-size-h4: 1.25rem;
-  /* 20px */
+  /* 1.25rem */
   --heading-size-h3: 1.75rem;
-  /* 28px */
+  /* 1.75rem */
   --heading-size-h2: 2.5rem;
-  /* 40px */
+  /* 2.5rem */
   --heading-size-h1: 3.5rem;
-  /* 56px */
+  /* 3.5rem */
 
   --heading-weight-h4: 500;
   --heading-weight-h3: 600;
   --heading-weight-h2: 600;
   --heading-weight-h1: 700;
 
-  --heading-line-height-h4: 30px;
-  --heading-line-height-h3: 42px;
+  --heading-line-height-h4: 1.875rem;
+  --heading-line-height-h3: 2.625rem;
   --heading-line-height-h2: 100%;
   --heading-line-height-h1: 100%;
 
 }
 
+@media (width >= 40rem) and (width < 48rem) {
+  :root {
+    --heading-size-h1: 3rem;
+    --heading-line-height-h1: 3.5rem;
+    --heading-size-h2: 2.25rem;
+    --heading-line-height-h2: 2.75rem;
+    --heading-size-h3: 1.5rem;
+    --heading-line-height-h3: 2rem;
+    --heading-size-h4: 1.125rem;
+    --heading-line-height-h4: 1.75rem;
+  }
+}
+
 @media (width < 40rem) {
   :root {
     --heading-size-h1: 2rem;
-    --heading-line-height-h1: 2.625rem;
-    --heading-size-h3: 1.125rem;
+    --heading-line-height-h1: 2.5rem;
+    --heading-size-h2: 1.75rem;
+    --heading-line-height-h2: 2.25rem;
+    --heading-size-h3: 1.25rem;
     --heading-line-height-h3: 1.75rem;
+    --heading-size-h4: 1rem;
+    --heading-line-height-h4: 1.5rem;
   }
 }
 
@@ -74,6 +100,15 @@
   --color-white: var(--white);
   --color-dark-theme: var(--dark-theme);
   --color-background: var(--background);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --color-neutral: var(--neutral);
   --color-primary: var(--primary);
   --color-success: var(--success);
@@ -87,6 +122,7 @@
 
   --font-sans: var(--font-plus-jakarta-sans);
   --font-inter: var(--inter);
+  --font-manrope: var(--manrope);
   --font-outfit: var(--outfit-font);
 
   --text-small: var(--font-size-small);

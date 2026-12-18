@@ -47,47 +47,50 @@ const blogArticles = [
 
 export default function ClosingSection() {
 	return (
-		<section className='  bg-white py-8'>
+		<section className='  bg-neutral py-8'>
 			<Container className=''>
 				<section className='mb-12'>
-					<div className='flex flex-col sm:flex-row gap-6 justify-between'>
+					<div className='flex flex-col gap-6 justify-between'>
 						<h3
-							id='about-heading'
-							className='flex
+							id='blog-heading'
+							className='flex md:text-[1.75rem]
 				 items-center gap-4'>
 							<div
 								aria-hidden='true'
 								className='flex size-9
-						text-medium shrink-0 
+						text-medium md:text-[1.75rem] shrink-0 md:size-[76px] 
 						items-center justify-center rounded-full bg-primary 
 						 text-white'>
 								07
 							</div>
 							<span>Blog</span>
 						</h3>
+
 						<div
-							className='flex flex-col sm:flex-row gap-6 
+							className='flex flex-col md:flex-row gap-6 
 						items-start
-						 sm:items-center justify-between'>
+						 md:items-center justify-between'>
 							<p
 								className='
-							font-bold text-[1.75rem] leading-none text-[#0F2A44]'>
+							font-bold text-[1.75rem] md:text-[3.5rem]
+							md:max-w-xl
+							leading-none text-[#0F2A44]'>
 								Stay Updated with Campaign News
 							</p>
-							<StyledLink size='lg' href='/blog'>
+							<StyledLink size='lg' text='lg' href='/blog'>
 								View All Blogs
 							</StyledLink>
 						</div>
 					</div>
 
-					<div className='mt-8 grid gap-6 grid-cols-2 sm:grid-cols-3 '>
+					<div className='mt-8 grid gap-6 grid-cols-2 md:grid-cols-3 '>
 						{blogArticles.map(
 							({ image, imageAlt, date, dateTime, title, text }, index) => (
 								<article
 									key={title}
 									className={`overflow-hidden rounded-2xl 
 									 space-y-4 bg-white
-									p-3 border border-border-color ${index === 0 ? "col-span-2 sm:row-span-2" : ""}`}>
+									p-3 border border-border-color ${index === 0 ? "col-span-1 md:row-span-2" : ""}`}>
 									<div
 										className={`relative w-full ${
 											index === 0 ? "h-[447px]" : "h-[161px]"
@@ -96,29 +99,29 @@ export default function ClosingSection() {
 											fill
 											src={image}
 											alt={imageAlt}
-											// sizes='(min-width: 768px) 33vw, 100vw'
 											className='object-cover overflow-hidden absolute rounded-3xl'
 										/>
 									</div>
 									<div className='flex flex-col gap-4'>
-										<p
-											className={`font-semibold text-text-primary ${
-												index === 0
-													? "text-[1.3125rem] leading-7"
-													: "text-[12px] leading-[22px]"
-											}`}>
+										<h3 className={`font-semibold text-text-primary `}>
 											{title}
-										</p>
+										</h3>
 										{index === 0 && (
-											<p className='text-medium leading-6.5 text-text-primary'>
+											<p
+												className='text-medium leading-6.5 
+											font-inter text-text-primary'>
 												{text}
 											</p>
 										)}
 										<time
 											dateTime={dateTime}
-											className={`font-inter leading-[100%] text-text-secondary flex items-center gap-3 ${
-												index === 0 ? "text-small" : "text-[8px]"
-											}`}>
+											className={`font-inter leading-[100%]
+												
+												 text-text-secondary flex items-center gap-3 ${
+														index === 0
+															? "text-small"
+															: "text-[0.5rem] sm:text-small"
+													}`}>
 											<span>
 												<svg
 													width='16'
@@ -150,8 +153,12 @@ export default function ClosingSection() {
 
 				<section className='grid place-items-center '>
 					<div className='space-y-4 text-center sm:max-w-4xl mx-auto font-semibold text-black'>
-						<p className='text-4xl leading-10.5 '>UNIQUE APPROACH</p>
-						<p className='text-[1.3125rem]'>
+						<p
+							className='text-4xl sm:text-[3.5rem]
+						leading-[100%] leading-10.5 '>
+							UNIQUE APPROACH
+						</p>
+						<p className='text-[1.3125rem] sm:text-2xl sm:leading-[42px]'>
 							The Corps integrates a faith-based perspective with professional
 							training to ensure holistic support for individuals and
 							communities. By combining spiritual care with practical

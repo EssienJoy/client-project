@@ -21,21 +21,19 @@ export default function MarketingPage() {
 			<Hero>
 				<div
 					className='flex flex-col
-					 justify-center items-center 
+					 justify-center items-center  py-9
 				gap-8'>
 					<p
 						id='hero-heading'
 						className='text-[2.5rem]
-					text-center leading-none text-neutral font-extrabold'>
+					text-center leading-[100%] text-neutral font-extrabold'>
 						A Platform Born From Purpose, For Our People
 					</p>
-					<p
-						className='
-					leading-7 text-medium font-inter text-center text-neutral '>
+					<h4 className='text-center'>
 						We exist to serve, connect, and empower our members. Our all-in-one
 						platform brings our community together, strengthens our mission, and
 						ensures no one is left behind.
-					</p>
+					</h4>
 					<InputGroup className=''>
 						<InputGroupInput placeholder='Search for members' />
 						<InputGroupAddon align='inline-end'>

@@ -3,34 +3,40 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const buttonVariants = cva(
-	"group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-medium font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+	`group/button inline-flex shrink-0 items-center 
+	justify-center   
+	whitespace-nowrap outline-none 
+	select-none [&_svg]:pointer-events-none`,
 	{
 		variants: {
 			variant: {
-				default: "bg-primary text-neutral hover:bg-primary/80",
-				outline: "border-border ",
-				secondary:
-					"bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
-				ghost:
-					"hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
-				destructive:
-					"bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-				link: "text-primary underline-offset-4 hover:underline",
+				default: "bg-primary text-white hover:bg-primary/80",
+				outline: "border-border border border-solid text-white",
+				secondary: `
+					text-primary border-radius border 
+					`,
+				ghost: "",
+				destructiveOutline: "border-error text-error",
+				link: "text-primary ",
 			},
 			size: {
-				default: "py-2 gap-1.5 text-medium px-2.5 ",
-				xs: "py-2 px-2 text-xs ",
-				sm: "py-2 px-2.5",
-				lg: "py-4 gap-1.5 px-8 text-[28px]",
-				icon: "size-9",
-				"icon-xs": "size-6 ",
-				"icon-sm": "size-8",
-				"icon-lg": "size-10",
+				default: "py-[0.625rem] gap-1.5 px-[0.75rem]",
+				lg: "py-[1rem] gap-1.5 px-[2rem]",
+			},
+			text: {
+				default: "text-medium",
+				lg: "text-[1.75rem]",
+			},
+			edges: {
+				default: "rounded-xl",
+				lg: "rounded-[1rem]",
 			},
 		},
 		defaultVariants: {
 			variant: "default",
 			size: "default",
+			text: "default",
+			edges: "default",
 		},
 	},
 );
@@ -39,12 +45,14 @@ function Button({
 	className,
 	variant = "default",
 	size = "default",
+	text = "default",
+	edges = "default",
 	...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
 	return (
 		<ButtonPrimitive
 			data-slot='button'
-			className={cn(buttonVariants({ variant, size, className }))}
+			className={cn(buttonVariants({ variant, size, text, className, edges }))}
 			{...props}
 		/>
 	);

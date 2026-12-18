@@ -18,7 +18,7 @@ const footerSections = [
 
 export default function Footer() {
 	return (
-		<footer className='bg-[#0F2A44] pb-6 pt-24  text-white'>
+		<footer className='bg-dark-theme pb-6 pt-24  text-white'>
 			<Container className='text-large'>
 				<section
 					aria-label='Footer sections'

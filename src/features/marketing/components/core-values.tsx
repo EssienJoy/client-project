@@ -35,26 +35,22 @@ export default function CoreValues() {
 		rounded-t-[80px]'>
 			<Container className='grid gap-y-5 gap-x-20 md:grid-cols-2 md:grid-rows-6'>
 				<div className='row-span-1 flex flex-col gap-6'>
-					<p
-						id='core-values-heading'
-						className='flex font-semibold
-					text-[1.3125rem] leading-10.5
-				 items-center gap-4'>
+					<h3 id='core-values-heading' className='flex flex-col gap-4 '>
 						<div
 							aria-hidden='true'
-							className='flex size-9
-						text-medium shrink-0 
+							className='flex size-9 size-[72px]
+						text-medium sm:text-[1.75rem] shrink-0 
 						items-center justify-center rounded-full bg-primary 
 						 text-white'>
 							05
 						</div>
 						<span>Core Values</span>
-					</p>
+					</h3>
 
-					<p className='leading-7 text-medium '>
+					<h2 className=''>
 						Every feature was created to solve a real challenge in our daily
 						operations:
-					</p>
+					</h2>
 				</div>
 
 				{coreValues.map(({ title, description }, index) => (
@@ -74,7 +70,7 @@ export default function CoreValues() {
 								fill='white'
 							/>
 						</svg>
-						<p className='font-bold text-[32px] '>{title}</p>
+						<h2 className='font-bold text-[32px] '>{title}</h2>
 						<p
 							className='text-[21px] leading-7 
 						font-inter font-medium text-center'>

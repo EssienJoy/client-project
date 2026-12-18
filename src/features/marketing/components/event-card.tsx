@@ -35,7 +35,7 @@ const EventCard = ({ event }: EventCardProps) => {
 					</p>
 					<p className='text-2xl'> {eventDate.getFullYear()}</p>
 				</time>
-				<div className='relative aspect-square '>
+				<div className='relative aspect-square md:grow md:aspect-4/3 md:h-[299px]'>
 					<Image
 						alt={event.title}
 						src={event.image}
@@ -47,7 +47,7 @@ const EventCard = ({ event }: EventCardProps) => {
 			<div className='flex flex-col gap-4 '>
 				<p
 					className='font-semibold font-inter text-black
-				text-medium leading-none text-[1.75rem]'>
+				text-medium leading-none md:text-[1.75rem] md:w-1/2'>
 					{event.title}
 				</p>
 				<p
@@ -73,7 +73,7 @@ const EventCard = ({ event }: EventCardProps) => {
 				</p>
 				<p
 					className='
-				text-small sm:text-medium font-inter leading-6 text-black'>
+				text-small md:text-medium font-inter leading-6 text-black'>
 					{event.description}
 				</p>
 				<p
@@ -95,7 +95,7 @@ const EventCard = ({ event }: EventCardProps) => {
 					{event.attendeeCount.toLocaleString()} attending
 				</p>
 				<div className='grid grid-cols-2 gap-4'>
-					<StyledLink className='grow' href='#'>
+					<StyledLink className=' text-white' href='#'>
 						Rsvp
 					</StyledLink>
 					<StyledLink

@@ -42,12 +42,14 @@ const NavOptions = ({ onNavigate }: NavOptionsProps) => {
 				aria-label='Primary navigation'
 				className='flex
 			flex-col sm:flex-row sm:mx-auto  items-start sm:items-center 
-			gap-8 '>
+			gap-8 sm:gap-4'>
 				{links.map((link) => (
 					<StyledLink
-						variant='ghost'
+						variant='link'
 						className={`text-xl leading-7.5 ${
-							pathname === link.url ? "text-[#0052CC]" : "text-neutral"
+							pathname === link.url
+								? "text-[#0052CC]"
+								: "text-black sm:text-neutral"
 						}`}
 						key={link.url}
 						aria-current={pathname === link.url ? "page" : undefined}
