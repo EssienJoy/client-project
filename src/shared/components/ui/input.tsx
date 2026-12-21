@@ -1,19 +1,64 @@
-import * as React from "react"
-import { Input as InputPrimitive } from "@base-ui/react/input"
-import { cn } from "cn"
+import * as React from "react";
+import { Input as InputPrimitive } from "@base-ui/react/input";
+import { cva, type VariantProps } from "class-variance-authority";
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
-  return (
-    <InputPrimitive
-      type={type}
-      data-slot="input"
-      className={cn(
-        "h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
-        className
-      )}
-      {...props}
-    />
-  )
+import { cn } from "@/shared/lib/utils";
+
+const inputVariants = cva(
+	"w-full min-w-0 text-black outline-none transition-[color,box-shadow] placeholder:text-text-secondary focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-error aria-invalid:ring-3 aria-invalid:ring-error/20",
+	{
+		variants: {
+			variant: {
+				default: "border border-border",
+				filled: "border border-transparent bg-neutral",
+				ghost: "border border-transparent bg-transparent",
+			},
+			size: {
+				default: "h-[52px] p-[10px]",
+				sm: "h-9 px-2.5 py-1",
+				lg: "h-14 px-3",
+			},
+			text: {
+				default: "text-large leading-[28px]",
+				medium: "text-medium leading-[28px]",
+				small: "text-small leading-[20px]",
+			},
+			rounded: {
+				default: "rounded-xl",
+				md: "rounded-md",
+				lg: "rounded-2xl",
+				none: "rounded-none",
+			},
+		},
+		defaultVariants: {
+			variant: "default",
+			size: "default",
+			text: "default",
+			rounded: "default",
+		},
+	},
+);
+
+type InputProps = Omit<React.ComponentProps<"input">, "size"> &
+	VariantProps<typeof inputVariants>;
+
+function Input({
+	className,
+	type,
+	variant,
+	size,
+	text,
+	rounded,
+	...props
+}: InputProps) {
+	return (
+		<InputPrimitive
+			type={type}
+			data-slot='input'
+			className={cn(inputVariants({ variant, size, text, rounded }), className)}
+			{...props}
+		/>
+	);
 }
 
-export { Input }
+export { Input, inputVariants };
