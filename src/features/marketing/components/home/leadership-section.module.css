@@ -1,0 +1,27 @@
+.track {
+	display: flex;
+	width: max-content;
+	min-width: max-content;
+	align-items: center;
+	will-change: transform;
+	animation: scrollLeaderTrack 120s linear infinite;
+}
+
+.track:hover {
+	animation-play-state: paused;
+}
+
+@keyframes scrollLeaderTrack {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.track {
+		animation: none;
+	}
+}
