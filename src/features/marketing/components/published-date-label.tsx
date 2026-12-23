@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 type PublishedDateLabelProps = {
 	date: string;
@@ -26,15 +26,15 @@ function getPublishedDateLabel(date: string, dateTime: string) {
 	return date;
 }
 
+const subscribe = () => () => {};
+
 export default function PublishedDateLabel({
 	date,
 	dateTime,
 }: PublishedDateLabelProps) {
-	const [label, setLabel] = useState(date);
-
-	useEffect(() => {
-		setLabel(getPublishedDateLabel(date, dateTime));
-	}, [date, dateTime]);
-
-	return label;
+	return useSyncExternalStore(
+		subscribe,
+		() => getPublishedDateLabel(date, dateTime),
+		() => date,
+	);
 }

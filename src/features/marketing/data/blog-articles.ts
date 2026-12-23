@@ -1,4 +1,4 @@
-export type BlogArticle = {
+﻿export type BlogArticle = {
 	slug: string;
 	image: string;
 	imageAlt: string;
@@ -11,7 +11,7 @@ export type BlogArticle = {
 export const blogArticles: BlogArticle[] = [
 	{
 		slug: "building-stronger-communities-together",
-		image: "/images/blog.png",
+		image: "/images/home/blog-1.jpg",
 		imageAlt: "Community members gathered together",
 		date: "December 11, 2026",
 		dateTime: "2026-12-11",
@@ -20,7 +20,7 @@ export const blogArticles: BlogArticle[] = [
 	},
 	{
 		slug: "the-power-of-coming-together",
-		image: "/images/blog.png",
+		image: "/images/home/blog-2.jpg",
 		imageAlt: "Community members supporting one another",
 		date: "November 20, 2026",
 		dateTime: "2026-11-20",
@@ -29,7 +29,7 @@ export const blogArticles: BlogArticle[] = [
 	},
 	{
 		slug: "creating-opportunities-through-service",
-		image: "/images/blog.png",
+		image: "/images/home/blog-3.jpg",
 		imageAlt: "Community gathering",
 		date: "October 8, 2026",
 		dateTime: "2026-10-08",
@@ -38,7 +38,7 @@ export const blogArticles: BlogArticle[] = [
 	},
 	{
 		slug: "supporting-every-step-forward",
-		image: "/images/blog.png",
+		image: "/images/pages/blog-fallback.png",
 		imageAlt: "People taking part in a community activity",
 		date: "September 14, 2026",
 		dateTime: "2026-09-14",
@@ -47,7 +47,7 @@ export const blogArticles: BlogArticle[] = [
 	},
 	{
 		slug: "growing-stronger-through-connection",
-		image: "/images/blog.png",
+		image: "/images/blog1.jpg",
 		imageAlt: "Community members working together",
 		date: "August 2, 2026",
 		dateTime: "2026-08-02",
@@ -56,7 +56,7 @@ export const blogArticles: BlogArticle[] = [
 	},
 	{
 		slug: "small-actions-lasting-impact",
-		image: "/images/blog.png",
+		image: "/images/blog2.jpg",
 		imageAlt: "A community volunteer helping others",
 		date: "July 18, 2026",
 		dateTime: "2026-07-18",
@@ -64,3 +64,4 @@ export const blogArticles: BlogArticle[] = [
 		text: "Meet the people turning compassion into meaningful, everyday change.",
 	},
 ];
+

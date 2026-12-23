@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { members } from "@/features/marketing/data/members";
 import { Hero } from "@/features/marketing/components";
 import Container from "@/shared/components/container";
-import StyledLink from "@/shared/components/ui/styled-link";
 
 type MemberPageProps = {
 	params: Promise<{ memberId: string }>;

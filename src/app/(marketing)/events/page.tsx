@@ -1,34 +1,21 @@
-import { EventView, Hero, Search } from "@/features/marketing/components";
+import type { Metadata } from "next";
 
-const page = () => {
-	return (
-		<>
-			<Hero>
-				<div
-					className='max-w-3xl 
-                flex flex-col items-center sm:gap-9'>
-					<h3
-						className='text-neutral
-						sm:border-border
-                        sm:flex items-center gap-5 sm:border sm:border-solid rounded-xl
-                    px-8 py-2'>
-						<span className='bg-neutral w-5 h-5 rounded-full'></span>
-						Events
-					</h3>
-					<h1
-						id='hero-heading'
-						className='text-center
-					hidden sm:block'>
-						Gatherings That Strengthen Our Mission
-					</h1>
-					<Search />
-				</div>
-			</Hero>
-			<main>
-				<EventView />
-			</main>
-		</>
-	);
+import EventsBrowser from "@/features/marketing/components/events/events-browser";
+
+export const metadata: Metadata = {
+	title: "Events - Ambassadors Chaplain Corps",
+	description:
+		"Explore upcoming events and activities organized by the Ambassadors Chaplain Corps.",
+	keywords: [
+		"events",
+		"ambassadors",
+		"chaplain",
+		"corps",
+		"activities",
+		"community",
+	],
 };
 
-export default page;
+export default function EventsPage() {
+	return <EventsBrowser />;
+}

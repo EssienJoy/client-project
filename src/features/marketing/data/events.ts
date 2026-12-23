@@ -1,4 +1,4 @@
-export type EventData = {
+﻿export type EventData = {
 	id: string;
 	title: string;
 	date: string;
@@ -30,7 +30,7 @@ export const events: EventData[] = [
 		description:
 			"Join community leaders for a day of ideas, collaboration, and practical conversations about building a brighter future together.",
 		attendeeCount: 450,
-		image: "/images/event2.jpg",
+		image: "/images/home/cta.jpg",
 		isFeatured: true,
 		about:
 			"A day for community leaders, creators, and curious minds to share ideas and turn practical innovation into meaningful progress. Expect thoughtful conversations, hands-on sessions, and time to connect with people working toward a stronger future.",
@@ -71,7 +71,7 @@ export const events: EventData[] = [
 		description:
 			"An interactive workshop for members to strengthen their leadership skills and find new ways to serve their community.",
 		attendeeCount: 120,
-		image: "/images/event2.jpg",
+		image: "/images/pages/event-fallback.jpg",
 		isFeatured: false,
 	},
 	{
@@ -82,7 +82,7 @@ export const events: EventData[] = [
 		description:
 			"Industry leaders explored the future of AI, decentralized networks, and the evolution of digital ecosystems.",
 		attendeeCount: 450,
-		image: "/images/event2.jpg",
+		image: "/images/pages/event-fallback.jpg",
 		isFeatured: true,
 	},
 	{
@@ -93,7 +93,8 @@ export const events: EventData[] = [
 		description:
 			"Members came together for a day of volunteering, connection, and local community support.",
 		attendeeCount: 85,
-		image: "/images/event2.jpg",
+		image: "/images/pages/event-fallback.jpg",
 		isFeatured: false,
 	},
 ];
+

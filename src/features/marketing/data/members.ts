@@ -6,6 +6,9 @@ export type Member = {
 	role: string;
 	department: MemberDepartment;
 	pastOfficer: boolean;
+	membershipId: string;
+	status: string;
+	image?: string;
 };
 
 export const members: Member[] = [
@@ -15,6 +18,8 @@ export const members: Member[] = [
 		role: "Commandant General, CODEBASE",
 		department: "National Executive",
 		pastOfficer: false,
+		membershipId: "MEM-10241",
+		status: "approved",
 	},
 	{
 		id: 2,
@@ -22,6 +27,8 @@ export const members: Member[] = [
 		role: "Youth Programs",
 		department: "National Executive",
 		pastOfficer: false,
+		membershipId: "MEM-10242",
+		status: "approved",
 	},
 	{
 		id: 3,
@@ -29,6 +36,8 @@ export const members: Member[] = [
 		role: "Education & Training",
 		department: "National Executive",
 		pastOfficer: false,
+		membershipId: "MEM-10243",
+		status: "approved",
 	},
 	{
 		id: 4,
@@ -36,6 +45,8 @@ export const members: Member[] = [
 		role: "Events & Fellowship",
 		department: "National Executive",
 		pastOfficer: false,
+		membershipId: "MEM-10244",
+		status: "approved",
 	},
 	{
 		id: 5,
@@ -43,6 +54,8 @@ export const members: Member[] = [
 		role: "Community Care",
 		department: "National Executive",
 		pastOfficer: false,
+		membershipId: "MEM-10245",
+		status: "approved",
 	},
 	{
 		id: 6,
@@ -50,6 +63,8 @@ export const members: Member[] = [
 		role: "Member Support",
 		department: "National Executive",
 		pastOfficer: false,
+		membershipId: "MEM-10246",
+		status: "approved",
 	},
 	{
 		id: 7,
@@ -57,5 +72,7 @@ export const members: Member[] = [
 		role: "Trustee",
 		department: "Board of Trustees",
 		pastOfficer: false,
+		membershipId: "MEM-10247",
+		status: "approved",
 	},
 ];
